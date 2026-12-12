@@ -1,6 +1,6 @@
 # PRIES response prediction
 
-PRIES stands for *Predicting Responses to Interventions in Extracellular Signaling*. The study-excluded reference is a mean over other studies for each ligand. The conditional default is joint Ridge. The optional 50:50 context average is a separate sensitivity analysis. We retain the original repository URL, Python imports and archived table keys for traceability.
+PRIES stands for *Predicting Responses to Interventions in Extracellular Signaling*. The study-excluded reference is a mean over other studies for each ligand. The conditional default is joint Ridge. The optional 50:50 context average is a separate sensitivity analysis. Use the [PRIES figure scripts](pries_figures/README.md) for the current layout. The Python import is now `pries`. The original `picn` import and method keys remain available for older analyses.
 
 ## Two portable examples
 
@@ -30,6 +30,8 @@ The central outputs are `Figure2_solver_summary.tsv`, `Figure2_paired.tsv`, `ben
 
 ## Figure 4d and 4e
 
+For consistent last-digit rounding, use one BLAS thread for this calculation. The offline renderer applies this setting to the geometry process. In a stand-alone shell, set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS to 1 before launching Python. Numerical residuals near machine precision can vary across BLAS implementations.
+
 ```sh
 python analysis/equivalent_fit.py --out results/pries_geometry
 ```
@@ -45,4 +47,3 @@ The code stores J, A, T, Q, U, H, N, w, η, the alternative weights, the actual 
 The constant 0.05 originated in the development implementation of the open-pool L2 penalty; it was retained for the pooled Ridge and nonnegative Ridge comparisons. No claim of prospective registration or optimality is made. Penalized fitting uses 0.05 times the mean squared column norm. Unpenalized OLS uses SVD least squares. The LOSO LASSO and elastic-net settings are 0.005 and 0.01, with 0.5 L1 ratio for elastic net. The 30-candidate protocol uses 0.002 and 0.004 respectively. Native activity ranking uses the candidate universe of each implementation.
 
 Timing rows in `scalability_benchmark.tsv` are medians of three 20-query batches of synthetic data. Timers cover the solver kernel, excluding input generation. Ridge includes forming the Gram matrix, forming the multiple right-hand sides and one dense solve; OLS uses one multi-right-hand-side least-squares call. Nonnegative Ridge forms the Gram matrix, factors it once and performs one NNLS solve per query. Independent projection reuses previously computed column norms. LASSO and elastic net call the multi-response interface (timing-only alpha 0.05). The kernel timing excludes the diagnostic SVD performed by the high-level user API. No single-query latency is inferred from the batch median. `tracemalloc` measures traced allocations over the timed call, excluding arrays allocated earlier and potentially some native-library allocations. Set OMP_NUM_THREADS, MKL_NUM_THREADS and OPENBLAS_NUM_THREADS to 1 for the recorded thread count.
-

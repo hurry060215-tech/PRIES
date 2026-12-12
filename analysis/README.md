@@ -1,10 +1,14 @@
 # Reproducing the manuscript analyses
 
+**Current PRIES edition** · [Redraw the four main figures and supplementary panels](pries_figures/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
+
 Start in the repository root. The response-learning interface and synthetic example run without any research files. Manuscript benchmarks use separately obtained public or processed inputs. The scripts read from `inputs/` and write to `results/` by default; set `PICN_DATA_ROOT` and `PICN_RESULTS` to choose other locations. Use a fresh output directory for each reproduction.
 
-## Study-excluded benchmark (main Figure 2; supplementary S1/S3)
+## Study-excluded benchmark
 
-**Verified production path:** after input preparation, run `python analysis/submission_replay.py` with a new `PICN_RESULTS` directory. It builds and checks the ordered keys, reruns the benchmark and fixed-mask audit, and renders Figure 2, supplementary Figure S1 and Table 1. The separate scripts below can be used for individual stages. A preliminary cohort-only check must use a different output directory. [Verification and input roles](REPRODUCIBILITY.md).
+For the current figures, follow [the numerical protocol](PRIES.md#figure-2-main-estimates) or [the offline figure protocol](pries_figures/README.md).
+
+To repeat the archived production run after input preparation, run `python analysis/submission_replay.py` with a new `PICN_RESULTS` directory. It builds and checks the ordered keys, reruns the benchmark and fixed-mask audit, and renders Figure 2, supplementary Figure S1 and Table 1. The separate scripts below can be used for individual stages. A preliminary cohort-only check must use a different output directory. [Verification and input roles](REPRODUCIBILITY.md).
 
 1. Install the Python analysis dependencies with `python -m pip install ".[analysis]"`; install R for converting the official NicheNet prior.
 2. Run `python analysis/prepare_loso_inputs.py`. It fetches CytoSig's original study annotations and differential-expression archive and the NicheNet v2 human ligand–target matrix from Mendeley Data and Zenodo. [Public input URLs and SHA256](public_inputs.tsv). Reserve several GB of RAM and disk space. Existing archives are hash checked.
@@ -25,4 +29,3 @@ The primary analysis excludes every profile from the query study when building t
 - Optional tissue analysis is implemented in `src/picn_core/`. Python loads a qualified dictionary without R; response learning uses the matching DESeq2 or limma R backend. Tissue coefficients and channel closure predictions are conditional on the fixed design. The backend and the manuscript's single-query solver have separate version identities.
 
 Study sources: [CytoSig](https://doi.org/10.1038/s41592-021-01274-5), [NicheNet v2](https://zenodo.org/records/7074291), [Lignature](https://github.com/yingxinac/Lignature), [GSE146374](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146374).
-

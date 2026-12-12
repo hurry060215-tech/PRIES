@@ -3,15 +3,15 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "picn-response"
+name = "pries-response"
 version = "0.1.0"
-description = "Perturbation-informed prediction of receiver-cell transcriptional responses"
+description = "PRIES: predicting responses to interventions in extracellular signaling"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "scipy"]
 
 [project.urls]
-Repository = "https://github.com/hurry060215-tech/PICN"
+Repository = "https://github.com/hurry060215-tech/PRIES"
 
 [project.optional-dependencies]
 tests = ["pytest"]
@@ -20,4 +20,3 @@ analysis = ["scikit-learn", "threadpoolctl", "matplotlib"]
 where = ["src"]
 [tool.setuptools.package-data]
 picn_core = ["*.R"]
-

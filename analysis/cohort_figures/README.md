@@ -1,4 +1,6 @@
-# Reproduce submission Figures 1, 3 and 4
+# Archived cohort figures and input reconstruction
+
+**Current PRIES edition** · [Redraw the four main figures and supplementary panels](../pries_figures/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
 
 This release targets the three OUP submission figures identified by [SHA256](submission_figure_identity.tsv). It uses their production R sources, including the corrected combined-arm comparison. The cohort workflow is independent of the Fig. 2 LOSO benchmark. It does not read any private project directories.
 
@@ -11,8 +13,8 @@ This release targets the three OUP submission figures identified by [SHA256](sub
 Use Python 3.10 and R 4.5.2 (Bioconductor 3.22). A full example for PowerShell on Windows follows. Use the equivalent environment export and virtual-environment paths on Unix.
 
 ```powershell
-git clone --branch cohort-figures-20261211-v1 https://github.com/hurry060215-tech/PICN.git
-cd PICN
+git clone --branch cohort-figures-20261211-v1 https://github.com/hurry060215-tech/PRIES.git
+cd PRIES
 python -m venv .venv
 & ./.venv/Scripts/python -m pip install -r analysis/cohort_figures/requirements.txt
 & ./.venv/Scripts/python -m pip install --no-deps .
@@ -47,4 +49,3 @@ Both paths write PDF, editable SVG and 600 dpi PNG under `figures/`. `replay.jso
 [Python pins](requirements.txt) and the [R lockfile](renv.lock) identify the tested versions. The original submission attached SCOP 0.9.2 and thisplot 0.4.7. Its cohort scripts specify the theme, palette and vector primitives explicitly and use no functions from these two namespaces. The portable cohort style retains those definitions and loads only the packages it actually uses. The R restore script can hydrate matching binary packages into a new library or restore missing packages using renv. System fonts and native graphics libraries are platform dependencies. Only the tested Windows build is claimed here.
 
 [assets.tsv](assets.tsv) traces each paper-ready table to the corresponding historical result. [Source fingerprints](submission_figure_identity.tsv) identify the submission PDF versions that were checked. [Upstream activity software versions](upstream_sources.tsv) identify the authors' source commits and database versions. The `export_*.py` utilities document the maintainers' extraction of the frozen design, native-score and external-effect inputs from the scientific workspace. Readers use the versioned files in this release directly. For source generation beyond the checkpoints, see [original cohort workflows](../cohort_sources) and [main analysis documentation](../README.md).
-

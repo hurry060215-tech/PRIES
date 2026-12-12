@@ -1,4 +1,6 @@
-# Reproducing Figure 2 and Table 1
+# Archived numerical replay of the original Figure 2 and Table 1
+
+**Current PRIES edition** · [Redraw the four main figures and supplementary panels](pries_figures/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
 
 On 2026-12-10 the original submission cohort was reconstructed from the three hash-verified public inputs. The same execution generated the main LOSO estimates, the cluster and observed-only audits, the Figure 2 panels, the sensitivity Figure S1 and the seven-row Table 1. The three LOSO rows use new estimates. Four other rows are reassembled from frozen ASMC, ST2 and geometry data; their source hashes are in [table1_context.json](locks/table1_context.json).
 
