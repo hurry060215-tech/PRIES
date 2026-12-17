@@ -1,6 +1,6 @@
 # PRIES response prediction
 
-PRIES stands for *Predicting Responses to Interventions in Extracellular Signaling*. The study-excluded reference is a mean over other studies for each ligand. The conditional default is joint Ridge. The optional 50:50 context average is a separate sensitivity analysis. Use the [PRIES figure scripts](pries_figures/README.md) for the current layout. The Python import is now `pries`. The original `picn` import and method keys remain available for older analyses.
+PRIES stands for *Predicting Responses to Interventions in Extracellular Signaling*. The study-excluded reference is a mean over other studies for each ligand. The conditional default is joint Ridge. The optional 50:50 context average is a separate sensitivity analysis. Use the [PRIES figure scripts](paper/README.md) for the current layout. The Python import is now `pries`. The original `picn` import and method keys remain available for older analyses.
 
 ## Two portable examples
 
@@ -19,6 +19,8 @@ python examples/conditional_prediction.py
 ```
 
 ## Figure 2 main estimates
+
+This section describes the earlier comparison. The [current scoring protocol](paper/README.md) supersedes its tie handling and uses the same study and gene axes.
 
 ```sh
 python analysis/pries_figure2.py --inputs inputs --out results/pries_loso

@@ -1,0 +1,2 @@
+max_abs_fit_difference	tolerance	max_abs_case_difference	rank	rank_tolerance	n_null	witness_norm	rows	genes	n_channels	projected_design_norm	residual_norm	alt_residual_norm
+6.63358257213531e-15	1e-10	6.63358257213531e-15	2	4.074272259863756e-08	7	1.0000000000000004	37116	12372	9	245.7792731966657	157.30879394584431	157.30879394584431

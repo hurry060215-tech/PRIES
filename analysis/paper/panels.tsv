@@ -1,0 +1,36 @@
+panel	tables_in_inputs	measurement	important_detail
+1a	R/workflow.R	fixed vs conditional	fixed does not use treated query to estimate weights
+1b	F1b_23genes	23 selected genes, two directions, reference plus 22 donors	common order and scale, saturation at +/-1.5
+1c	F1c_paired + F1c_g_summary	paired MSE differences	both, one value per donor per comparator
+1d	Fig1d_4470 + F1c_g_summary	fixed reduction and projection bound	per-donor scalar bound uses held-out response, not a prediction
+1e	F1d_f_donor_metrics	Pearson and Spearman	Matched, donor medians
+1f	F1e_gene_scatter	predicted vs observed donor mean	4470 genes, donor mean r distinct from panel e
+1g	F1d_f_donor_metrics	sign_top20	22-donor mean, training-reference selection
+1h	F1c_g_summary	MSE reduction vs zero	percent, no second multiplication by 100
+2a	F2a_c_methods	7 finite response errors	Independent is unconstrained
+2b	F2b_paired	Top-1 difference, percentage points	PRIES minus comparator, 599 study bootstrap clusters
+2c	F2a_c_methods	Top-1 and MRR	shared Q, NicheNet prior scored separately, same display order
+2d	F2d_ligand_forest	fixed minus wrong-ligand MSE	23 cytokines, study count in labels
+2e	F2e_control_wins	TaskA_global	query weighted, 736
+2f	F2f_agreement	per-query correlation	fixed and conditional have different information
+2g	F2g_projection	LOSO outside and within MSE	post hoc decomposition on evaluation genes
+2h	Fig2h_LOSO	independent minus PRIES MSE	gain sign reversed vs paired differences, top1 classes based on binary credits for this pair
+3a	F3a_plot + F3a_paired	3 outcomes from one set of coefficients per method	3890 fit, 3857 evaluation genes, 30 candidates for ranking, 22 donors
+3b	F3bc_link	PRIES minus Independent (NN)	full panel and detail show same individuals
+3c	F3c_recovery + F3c_switches	rank at single and combined stimulus	Ridge, 4 new losses and 1 persistent miss for IL-17A
+3d	F3d_e_geometry + F3d_e_paired + F3d_e_means	22 paired cosines	single compared with increment, reverse sign of omission
+3e	S2_arms	treatment-specific MSE	3 individual conditions, omit All_3_arms summary
+3f	F3d_e_geometry + F3d_e_means	RMS per donor and median	h=AB-A-B+vehicle
+3g	F3a_donors + F3a_paired + Fig3g_omission_per_1000	paired omission MSE by direction and mean	PRIES minus Independent (NN), plotted values times 1000
+4a	F4a_folds + F4a_means	state contrast across three holdouts	Common Q1 predicts zero, gate Q1, estimated QR
+4b	S5_scatter + F4b_state_profiles + Fig4b_state_sign	fold 1 scatter, sign across all folds	shapes per fold, per-cell means
+4c	F4c_d_channels	Tgfb1 channels 1-9	shared response annotation
+4d	F4c_d_channels + F4d_fit_pairs + F4d_diagnostic	signed coefficients, same-coordinate predictions	37116 coordinates, two solutions, not pre/post KO
+4e	F4e_output	max_relative_null_projection	all seven null directions, tolerance 1e-10
+4f	F4f_library + F4f_arms	library-level OLS and shuffled	12 libraries, no inferred animal pairing
+4g	F4g_context	Spearman and cosine	GSE218732 same study, GSE109353 other context
+S1a-c	S1_missingness + S1_resources	observed/zero-filled, runtime, memory	see Table S1
+S2a-f	F3f_means + S2_omission_error_axes + F2g_projection + FigS2f_group_accounting	simulation and experimental diagnostics	group sizes and absolute contributions in S11
+S3a-b	S3_cytokines	per-cytokine ranking and MSE	shared cytokine order
+S4a-e	S4_topK + S4_context + S4_CV + S4_native_ranks + S4_references	CV, native rankings, alternate references	CV scheme identifiers pooled, matched, half. Missing native ranks stay missing
+S5a-c	F4b_state_profiles + F4f_arms + S5_sources	state concordance, absolute glial errors, candidate composition	2 measured plus 28 priors

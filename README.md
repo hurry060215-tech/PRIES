@@ -26,15 +26,36 @@ Both [examples](analysis/PRIES.md) use a six-gene synthetic matrix and run offli
 
 The distribution is named `pries-response` and the public import is `pries`. The original `picn` import still calls the same functions. We preserve `picn_core` and the original solver keys for compatibility with earlier analyses.
 
-## Reproduce the figures
+## Reproduce the results
+
+[Current analysis and figures](analysis/paper/README.md) · [Source data](analysis/paper/SOURCES.md) · [Verification](analysis/paper/VERIFICATION.md) · [Versioned downloads](https://github.com/hurry060215-tech/PRIES/releases/tag/pries-repro-20261217)
+
+The current release includes nine standalone vector figures, the data behind each panel, exact fractional tie handling, study-cluster intervals, and within-donor contrasts. For a single combined query, the same fitted weights determine the expression prediction, the candidate order and the change associated with omitting a specified component. Omission compares parallel cultures.
+
+```sh
+python -m pip install -r analysis/cohort_figures/requirements.txt
+python analysis/paper/reproduce.py --out results/numbers
+Rscript --vanilla analysis/paper/R/render.R results/plates
+```
+
+Use fresh output directories. The offline numerical replay uses the installed Python package. The independent R renderer uses the supplied source tables. See [the detailed commands](analysis/paper/README.md) for raw archive reconstruction and optional upstream scoring.
+
+| Evidence | Figure |
+|---|---|
+| Fixed reference and component omission | [Figure 1](analysis/paper/figures/Figure1.pdf) |
+| Study-excluded response prediction and signal recovery | [Figure 2](analysis/paper/figures/Figure2.pdf) |
+| Co-stimulation across 22 donors | [Figure 3](analysis/paper/figures/Figure3.pdf) |
+| Receptor state and intervention-output identifiability | [Figure 4](analysis/paper/figures/Figure4.pdf) |
+
+## Additional and archival workflows
 
 | Goal | Command from the repository root | Documentation |
 |---|---|---|
-| Redraw the current figures from checksummed release data | `python analysis/pries_figures/render.py --out results/plates` | [R and Python requirements, panel mapping](analysis/pries_figures/README.md) |
-| Recompute the study-excluded benchmark from the public archives | `python analysis/pries_figure2.py --inputs inputs --out results/pries_loso` | [Input URLs and locked gene and study orders](analysis/PRIES.md#figure-2-main-estimates) |
+| Recreate the earlier figures from the historical snapshot | `python analysis/pries_figures/render.py --out results/previous_plates` | [R and Python requirements, panel mapping](analysis/pries_figures/README.md) |
+| Run the earlier study-excluded benchmark | `python analysis/pries_figure2.py --inputs inputs --out results/pries_loso` | [Input URLs and locked gene and study orders](analysis/PRIES.md#figure-2-main-estimates) |
 | Recreate the nine-channel model and test the requested outputs | `python analysis/equivalent_fit.py --out results/geometry` | [Equivalent fits and output geometry](analysis/PRIES.md#figure-4d-and-4e) |
 
-Choose an unused output folder for each run. The current benchmark has 736 ligand–study units, 599 study identifiers, 23 cytokines, 4,039 fitting genes and 4,038 evaluation genes. The earlier [numerical replay](analysis/REPRODUCIBILITY.md) and [cohort reconstruction](analysis/cohort_figures/README.md) describe the original layout. The current Table 1 defines tasks. See the [current drawing scripts](analysis/pries_figures/R) for the revised panel order.
+Choose an unused output folder for each run. The current benchmark has 736 ligand–study units, 599 study identifiers, 23 cytokines, 4,039 fitting genes and 4,038 evaluation genes. The earlier [numerical replay](analysis/REPRODUCIBILITY.md) and [cohort reconstruction](analysis/cohort_figures/README.md) describe the original layout. The current Table 1 defines tasks. See the [current drawing scripts](analysis/paper/R) for the revised panel order.
 
 ## Interpretation
 

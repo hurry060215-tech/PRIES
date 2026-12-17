@@ -1,6 +1,6 @@
-# Current PRIES figures
+# Earlier PRIES figures
 
-This is the current manuscript layout. It uses the existing numerical analyses. Rendering reads released figure tables and reconstructs the channel-model example from the released nine-channel design. No new data download, model selection or full benchmark run is required to draw the figures.
+For the current layout and numerical replay see [the latest figure protocol](../paper/README.md). This directory preserves the earlier layout. It uses the existing numerical analyses. Rendering reads released figure tables and reconstructs the channel-model example from the released nine-channel design. No new data download, model selection or full benchmark run is required to draw the figures.
 
 ## Quick reproduction
 

@@ -1,0 +1,4 @@
+selector	max_abs_output_difference	max_relative_null_projection	identifiable	n_covered	max_baseline_difference
+MG_ligand	5.1514348342607263e-14	1.0214738619301794e-15	True	5	7.13318293321663e-15
+MG_receptor	59.4207478042853	0.8884215851630531	False	2	7.13318293321663e-15
+one_edge	59.4207478042853	0.8944271909999165	False	1	7.13318293321663e-15

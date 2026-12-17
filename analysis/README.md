@@ -1,12 +1,12 @@
 # Reproducing the manuscript analyses
 
-**Current PRIES edition** · [Redraw the four main figures and supplementary panels](pries_figures/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
+**Current PRIES edition** · [Redraw the four main figures and supplementary panels](paper/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
 
 Start in the repository root. The response-learning interface and synthetic example run without any research files. Manuscript benchmarks use separately obtained public or processed inputs. The scripts read from `inputs/` and write to `results/` by default; set `PICN_DATA_ROOT` and `PICN_RESULTS` to choose other locations. Use a fresh output directory for each reproduction.
 
-## Study-excluded benchmark
+## Historical study-excluded benchmark
 
-For the current figures, follow [the numerical protocol](PRIES.md#figure-2-main-estimates) or [the offline figure protocol](pries_figures/README.md).
+For current scores, including fractional ties, follow the [numerical and rendering protocol](paper/README.md). The commands below retain the previous scoring and layout.
 
 To repeat the archived production run after input preparation, run `python analysis/submission_replay.py` with a new `PICN_RESULTS` directory. It builds and checks the ordered keys, reruns the benchmark and fixed-mask audit, and renders Figure 2, supplementary Figure S1 and Table 1. The separate scripts below can be used for individual stages. A preliminary cohort-only check must use a different output directory. [Verification and input roles](REPRODUCIBILITY.md).
 

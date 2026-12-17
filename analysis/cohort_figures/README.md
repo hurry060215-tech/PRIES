@@ -1,6 +1,6 @@
 # Archived cohort figures and input reconstruction
 
-**Current PRIES edition** · [Redraw the four main figures and supplementary panels](../pries_figures/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
+**Current PRIES edition** · [Redraw the four main figures and supplementary panels](../paper/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
 
 This release targets the three OUP submission figures identified by [SHA256](submission_figure_identity.tsv). It uses their production R sources, including the corrected combined-arm comparison. The cohort workflow is independent of the Fig. 2 LOSO benchmark. It does not read any private project directories.
 

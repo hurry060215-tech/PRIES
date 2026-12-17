@@ -1,0 +1,5 @@
+target	single_top2	combined_top2	n
+IL13	1.0	1.0	22
+IL17A	0.0	0.0	1
+IL17A	1.0	0.0	4
+IL17A	1.0	1.0	17
