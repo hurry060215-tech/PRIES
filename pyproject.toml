@@ -15,7 +15,7 @@ dependencies = ["numpy", "pandas", "scipy"]
 Repository = "https://github.com/hurry060215-tech/PRIES"
 
 [project.optional-dependencies]
-tests = ["pytest"]
+tests = ["pytest", "scikit-learn", "requests"]
 analysis = ["scikit-learn", "threadpoolctl", "matplotlib", "requests", "openpyxl"]
 [tool.setuptools.packages.find]
 where = ["src"]

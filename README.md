@@ -13,12 +13,12 @@ PRIES uses stimulus–control expression profiles to predict changes in receiver
 
 ## Start with a small example
 
-Run the commands below from a checkout of the repository using Python 3.10 or later. The example runs offline after installation.
+Run the commands below with Python 3.10 in a fresh environment. The example runs offline after installation.
 
 ~~~bash
 git clone https://github.com/hurry060215-tech/PRIES.git
 cd PRIES
-python -m pip install ".[tests]"
+python -m pip install -c contrast-requirements.txt ".[tests]"
 python examples/response_and_omission.py
 python -m pytest -q
 ~~~
