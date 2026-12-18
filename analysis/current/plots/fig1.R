@@ -1,0 +1,18 @@
+source('scripts/glyphs17.R',encoding='UTF-8')
+source('scripts/editorial_a.R',encoding='UTF-8')
+source('scripts/framework18.R',encoding='UTF-8')
+source('scripts/reference17.R',encoding='UTF-8')
+source('scripts/fig1_example.R',encoding='UTF-8')
+f1=function(alt=FALSE){
+  pushViewport(viewport(x=mm(0),y=top(0),just=c('left','top'),width=mm(178),height=mm(69)))
+  draw_framework()
+  popViewport()
+  ln(1,69.03,177,69.03,rule,.79)
+  pushViewport(viewport(x=mm(0),y=top(69.24),just=c('left','top'),width=mm(178),height=mm(63)))
+  overview_matrices(if(alt)'tiles' else 'bubble')
+  popViewport()
+  ln(1,130.86,177,130.86,rule,.79)
+  pushViewport(viewport(x=mm(0),y=top(10.22),just=c('left','top'),width=mm(178),height=mm(168)))
+  example1()
+  popViewport()
+}

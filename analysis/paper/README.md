@@ -1,5 +1,7 @@
 # PRIES | Reproduce the figures and analysis
 
+> This file documents the earlier mean-reference workflow. The [current response-profile analysis](../current/README.md) uses individual perturbation profiles and a separate component-omission readout. See the [previous snapshot](https://github.com/hurry060215-tech/PRIES/tree/f7ee7c4217c22db6e4b1ef94a56ffd82271ad908) for the original release.
+
 This directory is the entry point for the 2026-12-17 release. The code and tables here use explicit gene, candidate and study axes. All commands run from the repository root. Use a new output directory for every command.
 
 [Panel-to-data index](panels.tsv) · [Numerical readouts](estimates.tsv) · [Input checksums](SHA256SUMS) · [Study and data sources](SOURCES.md)

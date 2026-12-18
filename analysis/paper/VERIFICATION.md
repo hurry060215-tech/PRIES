@@ -1,5 +1,7 @@
 # Release checks
 
+> This file documents the earlier mean-reference workflow. The [current response-profile analysis](../current/README.md) uses individual perturbation profiles and a separate component-omission readout. See the [previous snapshot](https://github.com/hurry060215-tech/PRIES/tree/f7ee7c4217c22db6e4b1ef94a56ffd82271ad908) for the original release.
+
 The tested environment used Python 3.10.20, NumPy 1.26.4, pandas 2.3.3, SciPy 1.11.4, scikit-learn 1.7.2 and R 4.5.2. The current renderer used ggplot2 4.0.2, patchwork 1.3.2, scales 1.4.0, svglite 2.2.2 and ragg 1.5.2. The numerical command fixes BLAS threads to one.
 
 | Stage | Observed result |

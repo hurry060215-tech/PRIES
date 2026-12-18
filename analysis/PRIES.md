@@ -1,5 +1,7 @@
 # PRIES response prediction
 
+> This file documents the earlier mean-reference workflow. The [current response-profile analysis](./current/README.md) uses individual perturbation profiles and a separate component-omission readout. See the [previous snapshot](https://github.com/hurry060215-tech/PRIES/tree/f7ee7c4217c22db6e4b1ef94a56ffd82271ad908) for the original release.
+
 PRIES stands for *Predicting Responses to Interventions in Extracellular Signaling*. The study-excluded reference is a mean over other studies for each ligand. The conditional default is joint Ridge. The optional 50:50 context average is a separate sensitivity analysis. Use the [PRIES figure scripts](paper/README.md) for the current layout. The Python import is now `pries`. The original `picn` import and method keys remain available for older analyses.
 
 ## Two portable examples

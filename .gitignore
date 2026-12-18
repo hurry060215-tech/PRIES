@@ -7,4 +7,6 @@ dist/
 .venv/
 inputs/
 results/
-
+.ruff_cache/
+*.Rhistory
+.RData

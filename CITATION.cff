@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite PRIES and the original data sources used in your analysis."
+type: software
+title: "PRIES: predicting responses to interventions in extracellular signaling"
+authors:
+  - name: "PRIES contributors"
+version: 0.2.0
+date-released: 2026-12-19
+repository-code: "https://github.com/hurry060215-tech/PRIES"
+license: MIT
+keywords:
+  - perturbation
+  - cell signaling
+  - transcriptomics
+  - prediction

@@ -1,5 +1,7 @@
 # Archived numerical replay of the original Figure 2 and Table 1
 
+> This file documents the earlier mean-reference workflow. The [current response-profile analysis](./current/README.md) uses individual perturbation profiles and a separate component-omission readout. See the [previous snapshot](https://github.com/hurry060215-tech/PRIES/tree/f7ee7c4217c22db6e4b1ef94a56ffd82271ad908) for the original release.
+
 **Current PRIES edition** · [Redraw the four main figures and supplementary panels](paper/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
 
 On 2026-12-10 the original submission cohort was reconstructed from the three hash-verified public inputs. The same execution generated the main LOSO estimates, the cluster and observed-only audits, the Figure 2 panels, the sensitivity Figure S1 and the seven-row Table 1. The three LOSO rows use new estimates. Four other rows are reassembled from frozen ASMC, ST2 and geometry data; their source hashes are in [table1_context.json](locks/table1_context.json).

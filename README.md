@@ -2,68 +2,71 @@
 
 **Predicting Responses to Interventions in Extracellular Signaling**
 
-PRIES uses measured perturbation signatures to predict receiver-cell gene responses. It supports two tasks with different information requirements. The first fixes a stimulus contrast in advance. The second uses observed changes on fitting genes to rank candidate signals and predict changes on disjoint evaluation genes.
+PRIES uses stimulus–control expression profiles to predict changes in receiver cells. With a known treatment contrast, the fixed-reference mode needs no treated query. With measurements on part of a treated sample, the conditional model fits stimulus means and deviations among experiments. One fit supplies predictions for other genes, signed stimulus rankings and predictions for parallel cultures lacking a specified stimulus.
 
-| Task | Input | Python function | Output |
-|---|---|---|---|
-| Fixed reference | Signed reference matrix, prespecified weights and evaluation genes | `pries.transfer_response` | Predicted change for the specified contrast |
-| Conditional prediction | The same kind of matrix plus the post-treatment query on fitting genes | `pries.fit_response` | Signed coefficients for ranking and held-out predictions |
+| Question | Required information | Output |
+|---|---|---|
+| What is the expected change for a specified contrast? | Reference means and weights fixed in advance | Gene-level change on the reference scale |
+| How did the remaining genes respond? | Reference profiles and an observed response on fitting genes | Prediction on disjoint evaluation genes |
+| Which stimuli best explain the observed response? | The same conditional fit | Candidates ranked by signed weight |
+| What changes if a component is omitted? | The same fit and an experimentally specified component | Predicted change and sensitivity to the response retained by the other stimuli |
 
-## Quick start
+## Start with a small example
 
-Use Python 3.10 or later in a fresh environment.
+Run the commands below from a checkout of the repository using Python 3.10 or later. The example runs offline after installation.
 
-```sh
+~~~bash
 git clone https://github.com/hurry060215-tech/PRIES.git
 cd PRIES
 python -m pip install ".[tests]"
-python examples/fixed_transfer.py
-python examples/conditional_prediction.py
+python examples/response_and_omission.py
 python -m pytest -q
-```
+~~~
 
-Both [examples](analysis/PRIES.md) use a six-gene synthetic matrix and run offline without R. The fixed contrast predicts +0.4 and −1.0. The conditional example reads four fitting genes and predicts +0.29147 and −0.32178 on the two remaining genes.
+The [example](examples/response_and_omission.py) builds paired synthetic references. Two operations answer different questions.
 
-The distribution is named `pries-response` and the public import is `pries`. The original `picn` import still calls the same functions. We preserve `picn_core` and the original solver keys for compatibility with earlier analyses.
+~~~python
+model = pries.prepare_contrast_model(
+    training, labels, observed, evaluation, blocks=blocks
+)
+fit = model.predict(query)
+expression = fit.prediction
+ranking = fit.coefficients.sort_values(by="culture", ascending=False)
+closure = fit.intervene("A", mode="channel")
+omission = fit.intervene("A", mode="parallel", applied=True)
+remaining = expression + omission
+sensitivity = fit.omission_envelope("A")
+~~~
 
-## Reproduce the results
+Pass a gene-by-profile DataFrame for training and a fitting-gene-by-sample DataFrame for the query. Key labels and normalization blocks by the training columns. Exclude every profile from the query study or donor before building the reference. The example names its one query column `culture`.
 
-[Current analysis and figures](analysis/paper/README.md) · [Source data](analysis/paper/SOURCES.md) · [Verification](analysis/paper/VERIFICATION.md) · [Versioned downloads](https://github.com/hurry060215-tech/PRIES/releases/tag/pries-repro-20261217)
+Channel closure removes a fitted component while holding the other components fixed. Parallel omission estimates the change between cultures receiving B alone and A+B. The protocol supplies the identity of A. The sensitivity set allows the deviations of the remaining components to diminish. Its ranges describe these assumptions. Fitted weights depend on the reference scale and do not measure molecular abundance.
 
-The current release includes nine standalone vector figures, the data behind each panel, exact fractional tie handling, study-cluster intervals, and within-donor contrasts. For a single combined query, the same fitted weights determine the expression prediction, the candidate order and the change associated with omitting a specified component. Omission compares parallel cultures.
+## Reproduce the main results
 
-```sh
-python -m pip install -r analysis/cohort_figures/requirements.txt
-python analysis/paper/reproduce.py --out results/numbers
-Rscript --vanilla analysis/paper/R/render.R results/plates
-```
+Install the [pinned analysis environment](contrast-requirements.txt) with Python 3.10. Use a fresh output directory for every command. Each of the following examples obtains its own versioned source files only when `--fetch` is supplied.
 
-Use fresh output directories. The offline numerical replay uses the installed Python package. The independent R renderer uses the supplied source tables. See [the detailed commands](analysis/paper/README.md) for raw archive reconstruction and optional upstream scoring.
+~~~bash
+python -m pip install -r contrast-requirements.txt
+python -m pip install --no-deps .
+python -m analysis.current.airway --fetch --out results/airway
+python -m analysis.current.archive --fetch --out results/archive
+~~~
 
-| Evidence | Figure |
-|---|---|
-| Fixed reference and component omission | [Figure 1](analysis/paper/figures/Figure1.pdf) |
-| Study-excluded response prediction and signal recovery | [Figure 2](analysis/paper/figures/Figure2.pdf) |
-| Co-stimulation across 22 donors | [Figure 3](analysis/paper/figures/Figure3.pdf) |
-| Receptor state and intervention-output identifiability | [Figure 4](analysis/paper/figures/Figure4.pdf) |
-
-## Additional and archival workflows
-
-| Goal | Command from the repository root | Documentation |
+| Analysis | Evaluation unit | Check |
 |---|---|---|
-| Recreate the earlier figures from the historical snapshot | `python analysis/pries_figures/render.py --out results/previous_plates` | [R and Python requirements, panel mapping](analysis/pries_figures/README.md) |
-| Run the earlier study-excluded benchmark | `python analysis/pries_figure2.py --inputs inputs --out results/pries_loso` | [Input URLs and locked gene and study orders](analysis/PRIES.md#figure-2-main-estimates) |
-| Recreate the nine-channel model and test the requested outputs | `python analysis/equivalent_fit.py --out results/geometry` | [Equivalent fits and output geometry](analysis/PRIES.md#figure-4d-and-4e) |
+| [Airway smooth muscle](analysis/current/airway.py) | 22 held-out donors, two known stimuli and 28 regulatory priors | Relative to mean ridge, combined-response MSE decreases by 27.69% and mean omission MSE by 10.96%. Recall@2 is 95.45%. |
+| [Study exclusion](analysis/current/archive.py) | 736 ligand–study queries from 599 studies, 23 cytokines | Held-out MSE is 0.098285. The applied stimulus ranks first for 532/736 queries (72.28%). |
+| [Full experiments](analysis/current/README.md) | Study, donor and system-specific contrasts | Figures 1–4, S1–S2, Table 1, supplementary tables through S15, paired controls and runtime checks |
 
-Choose an unused output folder for each run. The current benchmark has 736 ligand–study units, 599 study identifiers, 23 cytokines, 4,039 fitting genes and 4,038 evaluation genes. The earlier [numerical replay](analysis/REPRODUCIBILITY.md) and [cohort reconstruction](analysis/cohort_figures/README.md) describe the original layout. The current Table 1 defines tasks. See the [current drawing scripts](analysis/paper/R) for the revised panel order.
+The airway shortcut reconstructs training profiles from the GEO file and uses the checked-in holdout contrasts, split and fixed prior columns. The archive shortcut reads both original version 1 files. The number 731/736 compares the model with the best retrospective projection onto the means. It measures expression error, while 532/736 measures identity recovery.
 
-## Interpretation
+[Full reproduction instructions](analysis/current/README.md) · [Numerical checks](analysis/current/VERIFICATION.md) · [Source and license notes](THIRD_PARTY.md)
 
-The default conditional fit uses joint ridge regression with a penalty of 0.05 times the mean diagonal of the fitting Gram matrix. Use `method="ols"` for ordinary least squares or `method="full_experimental"` for nonnegative ridge. All share the same query information. A model can predict a response accurately and still miss one of the treatment ligands. Fitted coefficients depend on the supplied dictionary and are not molecular concentrations. A channel closure describes a fixed-model scenario.
+## Versions
 
-## Repository map
+The current Python package is `pries-response` 0.2.0. Use `prepare_contrast_model` for the joint model and `transfer_response` for prespecified weights. The original `fit_response` and `picn` interfaces remain available for reproducing earlier results. The [previous study and figure scripts](https://github.com/hurry060215-tech/PRIES/tree/f7ee7c4217c22db6e4b1ef94a56ffd82271ad908/analysis/paper) use the earlier estimator with 61.68% Top-1 recovery. Its results are kept separately.
 
-- [Response fitting](src/picn/response_fit.py) and [regression tests](tests/test_response_fit.py).
-- [Tissue modeling core](src/picn_core) contains dictionary matching, gene-response estimation via optional R backends, design construction, geometry, virtual intervention and output export. Its internal historical identifier is `2.0.0rc2`. Clone state is identified by the Git commit.
-- [Analysis and figure reproduction](analysis/README.md) describes the leave-one-study-out benchmark, the fixed-gene masking sensitivity analysis, multicohort comparisons and the R figure scripts. External data and material-specific inputs are listed separately from the code.
-- [Source provenance](analysis/source_manifest.tsv) records original and release SHA256 where the manuscript implementation was copied or adapted. Changes in the release copies concern file location, packaging and extraction of required helpers.
+## License
+
+Original PRIES code is distributed under the [MIT License](LICENSE). [Third-party resources](THIRD_PARTY.md) retain their own terms. Access to upstream experimental data and third-party packages is governed by their providers.

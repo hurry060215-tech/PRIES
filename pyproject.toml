@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pries-response"
-version = "0.1.0"
+version = "0.2.0"
 description = "PRIES: predicting responses to interventions in extracellular signaling"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "scipy"]
 
@@ -15,7 +16,7 @@ Repository = "https://github.com/hurry060215-tech/PRIES"
 
 [project.optional-dependencies]
 tests = ["pytest"]
-analysis = ["scikit-learn", "threadpoolctl", "matplotlib"]
+analysis = ["scikit-learn", "threadpoolctl", "matplotlib", "requests", "openpyxl"]
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.setuptools.package-data]

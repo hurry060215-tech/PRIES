@@ -1,0 +1,15 @@
+# Data and third-party notices
+
+The [MIT license](LICENSE) covers original project code. It does not relicense third-party software, data, databases, articles, figures from other works, fonts, model inputs or third-party-derived material. Read the linked conditions before downloading, using or redistributing data or models. Generated files are local outputs.
+
+| Source | Material and attribution |
+|---|---|
+| [CytoSig archive, v1](https://doi.org/10.17632/4fyw6y3mg4.1) | Perturbation response matrices from [Jiang et al.](https://doi.org/10.1038/s41592-021-01274-5). Version 1 is under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/). The inputs must match [both checksums](analysis/public_inputs.tsv). |
+| [Parse Biosciences](https://www.parsebiosciences.com/datasets/10-million-human-pbmcs-in-a-single-experiment/) | *10 Million Human PBMCs in a Single Experiment*. Use with the AIFI analysis below. |
+| [Allen Institute for Immunology](https://apps.allenimmunology.org/aifi/resources/parse-10m-cytokines/cite/) | Kong GL, LaFrance CM, Aggoune Y, Ambrose M et al. [Parse GigaLab Cytokine Perturbations](https://doi.org/10.57785/kr6e-b078), HISE. [Download terms and attribution](https://apps.allenimmunology.org/aifi/resources/parse-10m-cytokines/downloads/), including the noncommercial restriction. The analysis reduces the downloaded contrasts locally. |
+| [NicheNet v2](https://zenodo.org/records/7074291) | The ligand-target prior comes from the source record above. Cite [Browaeys et al.](https://doi.org/10.1038/s41592-019-0667-5). |
+| [Lignature](https://github.com/yingxinac/Lignature/tree/7798d3b1a46c9c067e6bb0b0ba9403a9cb55a3e7) and [LignatureData](https://github.com/yingxinac/LignatureData) | The three hash-checked R functions and reference data are fetched from the providers. The individual-profile ranking comparison uses a shared study-excluded reference. Cite [Xin et al.](https://doi.org/10.1101/gr.281287.125). |
+| [GEO](https://www.ncbi.nlm.nih.gov/geo/) | The [input manifest](analysis/contrast/sources.tsv) and [cohort list](analysis/cohort_figures/geo_inputs.tsv) identify the sources. The small files in analysis/contrast/keys contain public GEO design fields used to match assays and conditions. Follow dataset-specific terms and cite the original studies. |
+| [thisplot](https://github.com/mengxu98/thisplot/blob/5a9cf4e6aaeba02584a5d6c05a4778bf4ad50b3a/R/themes.R) | Capped-axis functions used in the plotting scripts, copyright Meng Xu, [upstream MIT license](analysis/current/plots/LICENSE-thisplot.md). |
+
+Original assay series in the current analysis include [GSE146374](https://doi.org/10.1186/s13073-020-00759-w), [GSE232168](https://doi.org/10.1016/j.isci.2024.110011), [GSE315599](https://doi.org/10.1111/exd.70232), [GSE77814](https://doi.org/10.1038/srep26345), [GSE69639](https://doi.org/10.1126/scisignal.aad3373), [GSE255828](https://doi.org/10.1038/s41467-025-56719-8), [GSE168710](https://doi.org/10.1186/s13073-021-00881-3) and [GSE202186](https://doi.org/10.1038/s41586-023-06816-9). Previously released resources remain documented in the [original source notes](analysis/paper/SOURCES.md).

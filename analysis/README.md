@@ -1,5 +1,7 @@
 # Reproducing the manuscript analyses
 
+> This file documents the earlier mean-reference workflow. The [current response-profile analysis](./current/README.md) uses individual perturbation profiles and a separate component-omission readout. See the [previous snapshot](https://github.com/hurry060215-tech/PRIES/tree/f7ee7c4217c22db6e4b1ef94a56ffd82271ad908) for the original release.
+
 **Current PRIES edition** · [Redraw the four main figures and supplementary panels](paper/README.md). The historical labels in the workflows below identify the frozen production version. The current Table 1 defines tasks. Numerical comparisons are in the figures and supplementary tables.
 
 Start in the repository root. The response-learning interface and synthetic example run without any research files. Manuscript benchmarks use separately obtained public or processed inputs. The scripts read from `inputs/` and write to `results/` by default; set `PICN_DATA_ROOT` and `PICN_RESULTS` to choose other locations. Use a fresh output directory for each reproduction.
