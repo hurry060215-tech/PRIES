@@ -67,7 +67,7 @@ names = {
     "Profile": "Profile ridge",
     "Scaled_profile": "Scaled profile ridge",
     "Scaled_profile_PRESS": "Scaled + PRESS",
-    "Uncalibrated": "PRIES without calibration",
+    "Uncalibrated": "Uncalibrated PRIES",
     "Contrast": "PRIES",
     "Bounded": "Bounded step",
 }
@@ -372,7 +372,7 @@ tab(
             [
                 "Linked studies",
                 "Linked, observed",
-                "Unseen labels",
+                "New cell labels",
                 "Random 1",
                 "Random 2",
                 "Random 3",

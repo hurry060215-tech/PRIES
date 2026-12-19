@@ -1,5 +1,7 @@
 # PRIES
 
+[![PRIES checks](https://github.com/hurry060215-tech/PRIES/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/hurry060215-tech/PRIES/actions/workflows/checks.yml) [![Zenodo v1.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25404111.svg)](https://doi.org/10.5281/zenodo.25404111)
+
 **Predicting Responses to Interventions in Extracellular Signaling**
 
 PRIES uses stimulus–control expression profiles to predict changes in receiver cells. With a known treatment contrast, the fixed-reference mode needs no treated query. With measurements on part of a treated sample, the conditional model fits stimulus means and deviations among experiments. One fit supplies predictions for other genes, signed stimulus rankings and predictions for parallel cultures lacking a specified stimulus.
@@ -64,6 +66,10 @@ The airway shortcut reconstructs training profiles from the GEO file and uses th
 [Full reproduction instructions](analysis/current/README.md) · [Numerical checks](analysis/current/VERIFICATION.md) · [Source and license notes](THIRD_PARTY.md)
 
 ## Versions
+
+The [v1.0.0 submission release](https://github.com/hurry060215-tech/PRIES/releases/tag/v1.0.0) is archived at [Zenodo, DOI 10.5281/zenodo.25404111](https://doi.org/10.5281/zenodo.25404111). This DOI identifies the exact source and test data at commit `fb23134712052e631dfd4d58b2151f9c7728e69f`. The release tag versions the complete research repository. The Python distribution inside the archive has its own version, `pries-response` 0.2.0.
+
+Use the tagged version for the original analysis. The revised figure keys and table labels on `main` use the same estimates, gene sets and study splits. See [version and rendering notes](analysis/current/VERIFICATION.md#archived-release-and-figure-labels).
 
 The current Python package is `pries-response` 0.2.0. Use `prepare_contrast_model` for the joint model and `transfer_response` for prespecified weights. The original `fit_response` and `picn` interfaces remain available for reproducing earlier results. The [previous study and figure scripts](https://github.com/hurry060215-tech/PRIES/tree/f7ee7c4217c22db6e4b1ef94a56ffd82271ad908/analysis/paper) use the earlier estimator with 61.68% Top-1 recovery. Its results are kept separately.
 

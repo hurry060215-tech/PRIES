@@ -56,7 +56,7 @@ f2=function(){
  ct(129.3,6,'Comparator − PRIES',6.6,subink)
  ct(154.1,6,"95% interval",6.5,subink)
  rt(176.7,6,"MSE",6.55,subink,2)
- rt(142,yc,c("PRIES","No calibration","Scaled + PRESS","Scaled profile","Profile"),6.87,ink,c(2,rep(1,4)))
+ rt(142,yc,c("PRIES","Uncalibrated PRIES","Scaled + PRESS","Scaled profile ridge","Profile ridge"),6.78,ink,c(2,rep(1,4)))
  co=c(focus19,orange,sea,purple,blue)
  ptr=2:5
  ln(xc(-k$lo95[ptr]*1000),yc[ptr],xc(-k$hi95[ptr]*1000),yc[ptr],subink,1.0)

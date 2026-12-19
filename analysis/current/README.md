@@ -2,6 +2,8 @@
 
 Run from the repository root. All programs use public measurements or the versioned checkpoints in this repository. The current conditional estimator is [prepare_contrast_model](../../src/pries/contrast.py). [StudySpectrum](../../src/pries/spectrum.py) implements whole-study exclusion for panels whose columns all have measured references.
 
+The [Zenodo v1.0.0 archive](https://doi.org/10.5281/zenodo.25404111) includes the software, example data, locked identifiers and checks. To reproduce the archived version from a Git checkout, run `git switch --detach v1.0.0` in a fresh clone. To render the revised legends from the same output, use the assembly command below in a separate checkout of `main`.
+
 ## 1. Environment
 
 Python 3.10.20, NumPy 1.26.4, SciPy 1.11.4 and pandas 2.3.3 were used for the numerical checks. Create a fresh environment, activate it and then run
@@ -83,6 +85,12 @@ python -m analysis.current.sensitivity --archive inputs --results results/study/
 ~~~
 
 Expected aggregates in [expected/](expected/) are read for numerical verification after the estimates are generated. The runtime table separates the three measured reference runs in [dedicated_timings.tsv](../../repro/dedicated_timings.tsv) from the new machine's replay. Elapsed times depend on the machine. Earlier files in [analysis/paper](../paper/) remain available for checkpoint and comparator provenance.
+
+## Study-level evaluation
+
+Each entry is a ligand–study contrast. Of 599 study identifiers, 91 contributed more than one stimulus (228 of 736 queries). All queries sharing a study ID leave the reference together. The conditional fit uses 4,039 measured response genes, then scores expression on 4,038 other genes and checks the candidate ranking against the applied stimulus. The archive-wide coverage filter precedes these exclusions. A separate split uses 359 studies for the reference and 240 for evaluation. The training-only gene screen in Table S12 retains the same stimuli and study assignments. “New cell labels” refers to held-out studies whose cell labels were all absent from the development set.
+
+Omission is scored in parallel treatment arms with and without a known component. The single-stimulus archive benchmark measures expression and stimulus recovery.
 
 ## Statistical scope
 

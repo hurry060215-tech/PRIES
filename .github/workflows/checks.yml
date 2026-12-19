@@ -1,0 +1,50 @@
+name: PRIES checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Package, offline example and R syntax
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: contrast-requirements.txt
+      - name: Install the pinned Python environment and package
+        run: |
+          python -m pip install -r contrast-requirements.txt
+          python -m pip install --no-deps .
+          python -m pip check
+      - name: Run the test suite
+        run: python -m pytest -q
+      - name: Run the response and omission example
+        run: python examples/response_and_omission.py
+      - name: Check R plotting syntax
+        run: |
+          if ! command -v Rscript >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y r-base-core
+          fi
+          Rscript --vanilla - <<'RSCRIPT'
+          files <- list.files("analysis/current/plots", pattern = "[.]R$", full.names = TRUE)
+          stopifnot(length(files) > 0L, "render.R" %in% basename(files))
+          for (file in files) parse(file = file, encoding = "UTF-8")
+          message("Parsed ", length(files), " R files")
+          RSCRIPT

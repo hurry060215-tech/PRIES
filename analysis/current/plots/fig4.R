@@ -166,6 +166,7 @@ keratin4=function(){
   theme(axis.ticks.y=element_blank(),axis.line.y=element_blank(),axis.text.y=element_text(margin=margin(r=1.2)))
  place_panel19(pp,8.98,144.29,47.45,22.71)
  headp(60.1,141.3,"g")
+ ct(91.25,141.34,"Range over admissible pairings",6.82,ink)
  pr=readD("F4_pairing")
  xp=txmap(-32,23,79,117.7); yy=c(147.8,155.4,163)
  at=c(-30,-20,-10,0,10,20)

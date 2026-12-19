@@ -105,6 +105,10 @@ f3=function(){
  gy(yp(yt),xp(9.55),xp(50.44))
  base19(xp(9.45),yp(0),xp(50.7),yp(0),.82,subink)
  low=cy_gain<0
+ stopifnot(all(cy_gain!=0),sum(low)==3L)
+ txt(5.1,101.05,"Omission MSE",6.44,ink)
+ sw(23.23,101.05,sprintf("Lower (%d)",sum(!low)),alpha(sea,.78),21,6.45,2.32,"#105F61")
+ sw(39.4,101.05,sprintf("Higher (%d)",sum(low)),coral,23,6.45,2.32,red)
  pt(xp(cx_gain),yp(cy_gain),ifelse(low,coral,alpha(sea,.78)),ifelse(low,23,21),2.32,ifelse(low,red,"#105F61"),.57)
  ax(13.28,51.2,140.5,xp(xt),xt,'Combined MSE gain (%)',6.51)
  ay(13.28,103,140.5,yp(yt),yt,'Omission MSE gain (%)',10.16,6.72)
@@ -163,11 +167,11 @@ f3=function(){
  place_panel19(p,139.16,103.12,37.38,37.38)
  ln(1,150.2,177,150.2,rule)
  headp(.5,154.5,'i')
- rect(60,153.54,4.2,1.97,blue)
- txt(65.25,154.54,'Shared',6.6)
- rect(83.12,153.54,4.2,1.97,orange)
- txt(88.6,154.54,'Directional',6.6)
- sw(114.67,154.47,"Total",focus19,23,6.69,2.57,"white")
+ rect(37.7,153.54,4.2,1.97,blue)
+ txt(43.15,154.54,'Shared across omissions',6.8)
+ rect(81.1,153.54,4.2,1.97,orange)
+ txt(86.55,154.54,'Difference between omissions',6.8)
+ sw(131.1,154.47,"Total",focus19,23,6.8,2.57,"white")
 
  # Same denominator for both pieces of each donor's reduction.
  a=100*t$common/t$omission_base;b=100*t$direction/t$omission_base

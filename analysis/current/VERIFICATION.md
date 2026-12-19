@@ -32,3 +32,13 @@ The spectral calculation and direct refits on 599 folds yielded the same first c
 The nine existing sensitivity settings reproduce the seven metrics in each row to an absolute tolerance of 10⁻¹⁰. The two multipliers were varied one at a time. No model selection uses those scores.
 
 Use the [current figure entry point](assemble.py) for this version. It checks identifiers, scores and denominators, writes the panel tables, and renders editable SVG, vector PDF and 600 dpi PNG. Its numerical assertions check the expected tables at a tolerance of 10⁻¹⁰. The execution receipt in report/checks/output.json covers the generated tables and figures. Runtime rows and file metadata can vary by run.
+
+## Archived release and figure labels
+
+The [Zenodo v1.0.0 record](https://doi.org/10.5281/zenodo.25404111) contains 344 files matching the tagged Git tree. The SHA-256 of its ZIP is `06066290b07614e15773bf60550e483d1c1a4f3043a8e679ce9fe1908ce5aa9e`. This digest is for the Zenodo download. GitHub can compress the same source tree differently.
+
+We verified the archived package on Python 3.10.20 using the pinned dependencies and local copies of the original input files. Its tests and offline example passed. Across 736 queries the largest absolute difference in MSE from the figure inputs was below 3 × 10⁻¹⁵. Across 22 donors the individual combined-response and mean omission losses agreed to the reported precision.
+
+The post-release edits label the retention endpoints in Fig. 1d, name the ridge comparators in Fig. 2c, identify the lower and higher omission errors and the two error components in Fig. 3f,i, and mark the range over admissible pairings in Fig. 4g. Tables S1 and S12 use the corresponding method and cell-label terminology. The plotting changes do not modify any source measurements, preprocessing, fitting or scoring.
+
+Continuous integration runs the Python tests and offline example and parses the R plotting scripts. The [full reproduction procedure](README.md) separately covers real-data estimates and rendering.

@@ -49,6 +49,7 @@ example1=function(){
 }
 geometric1=function(){
  # With only one other measured component, the set of possible changes is a segment.
+ ct(21.9,124.82,"Predicted change without A",6.8,ink,1)
  x=20.28;y=142.35;r=12.12
  ang=seq(0,pi*2,length.out=151)
  poly(x+r*cos(ang),y+r*sin(ang),'#EFF4F9',NA)
@@ -61,6 +62,7 @@ geometric1=function(){
  ct(x,136.1,"Minimax center",6.65,ink,2)
  ln(x,138.33,x,y-1.61,ink,.52)
  ct(x+c(-r-3.63,r+3.63),138.58,c("t = 0","t = 1"),6.47,c(navy,sea))
- ct(x+c(-r-.9,r+.9),153.89,c("Retained","Lost"),6.43,c(navy,sea),2)
- ct(x,165.54,"Fraction of B deviation lost",6.62,ink)
+ endx=x+c(-r+.15,r-.15)
+ ct(endx,155.76,rep("B deviation",2),6.59,ink)
+ ct(endx,159.33,c("retained","lost"),6.62,ink,2)
 }
